@@ -1,0 +1,21 @@
+{
+  "name": "scribe-me",
+  "version": "1.0.0",
+  "description": "Scrape web pages to Markdown via headless Chromium",
+  "type": "module",
+  "bin": {
+    "scribe-me": "./bin/scribe-me.js"
+  },
+  "scripts": {
+    "mcp": "node src/mcp-server.js"
+  },
+  "keywords": [],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "commander": "^14.0.3",
+    "playwright": "^1.58.2",
+    "turndown": "^7.2.2",
+    "zod": "^4.3.6"
+  }
+}
