@@ -54,7 +54,7 @@ Add to `~/.claude/settings.json`:
 The `/scrape` skill chains the MCP tool with an AI cleanup pass. It scrapes the page, then has Claude clean up the resulting markdown — removing UI artifacts ("Suggest Edits" links, "Did this page help you?" prompts, empty heading anchors, ToC blocks), fixing malformed headings, and improving code block formatting.
 
 ```
-/scrape freewheel https://api-docs.freewheel.tv/advertiser/v2.0/docs/getting-started -c rm-Article
+/scrape joshlehman https://www.joshlehman.com -c content
 ```
 
 If any arguments are missing, the skill prompts for them interactively.
