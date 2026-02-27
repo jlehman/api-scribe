@@ -1,7 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-import { scrape } from './scraper.js';
+import { scrape, scrapeBatch } from './scraper.js';
 
 const server = new McpServer({
   name: 'scribe-me',
@@ -22,6 +22,32 @@ server.tool(
       content: [
         { type: 'text', text: `Saved "${title}" → ${filepath}` },
       ],
+    };
+  }
+);
+
+server.tool(
+  'scrape-batch-to-markdown',
+  'Scrape multiple web pages and save their main content as Markdown',
+  {
+    urls: z.array(z.string().url()).describe('URLs to scrape'),
+    project: z.string().describe('Project name for output directory'),
+    className: z.string().optional().describe('CSS class of the content container'),
+  },
+  async ({ urls, project, className }) => {
+    const results = [];
+    await scrapeBatch({
+      urls,
+      project,
+      className,
+      onResult: (result) => results.push(result),
+    });
+
+    const lines = results.map((r) =>
+      r.error ? `FAILED ${r.url}: ${r.error}` : `Saved "${r.title}" → ${r.filepath}`
+    );
+    return {
+      content: [{ type: 'text', text: lines.join('\n') }],
     };
   }
 );

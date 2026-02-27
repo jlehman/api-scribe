@@ -12,14 +12,25 @@ npm link
 
 ## CLI Usage
 
+### Single URL
+
 ```
-scribe-me -p <project> -u <url> -c <class>
+scribe-me -p <project> -u <url> [-c <class>]
 ```
+
+### Batch (file of URLs)
+
+```
+scribe-me -p <project> -f <file> [-c <class>]
+```
+
+The file is plain text with one URL per line. Lines starting with `#` are ignored. The scraper runs 3 pages concurrently against a single shared Chromium instance.
 
 | Flag | Description |
 |------|-------------|
 | `-p, --project` | Project name — output is organized under `scribe-me/<project>/` |
-| `-u, --url` | URL to scrape |
+| `-u, --url` | Single URL to scrape |
+| `-f, --file` | Path to a file with one URL per line (use instead of `-u`) |
 | `-c, --class` | CSS class of the content container to extract |
 
 Output files are written to `scribe-me/<project>/` with timestamped filenames:
@@ -34,7 +45,10 @@ If `-c` is provided, the scraper targets that class. Otherwise it walks a fallba
 
 ## MCP Server
 
-The same scraping logic is exposed as an MCP tool (`scrape-to-markdown`) for use inside Claude Code.
+The same scraping logic is exposed as MCP tools for use inside Claude Code:
+
+- **`scrape-to-markdown`** — scrape a single URL
+- **`scrape-batch-to-markdown`** — scrape an array of URLs (3 concurrent, shared browser)
 
 Add to `~/.claude/settings.json`:
 
